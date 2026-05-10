@@ -1,0 +1,30 @@
+Priya Nair
+priya.nair@example.com  |  +91 99887 76655
+
+Summary
+ML Engineer with 5 years of experience in NLP and recommendation. Currently
+working on personalized content ranking for a streaming product.
+
+Experience
+ML Engineer — Hotstar  (2020 - Present)
+- Built collaborative filtering + content-based hybrid recommender for the
+  homepage; +5% engagement.
+- Productionized BERT-based content classifier (Kubernetes, FastAPI).
+
+Data Scientist — Practo  (2019 - 2020)
+- Demand forecasting models for doctor consultations.
+
+Education
+B.Tech Computer Science, NIT Calicut, 2019
+
+Skills
+Python, PyTorch, scikit-learn, SQL, Spark, Docker, Kubernetes, AWS, BERT,
+embeddings, recommender systems, A/B testing.
+
+Projects
+- Personalized homepage ranker (hybrid CF + content-based)
+- BERT classifier for content tagging deployed via FastAPI
+- Migrated training pipeline to Airflow
+
+Certifications
+- Coursera Deep Learning Specialization

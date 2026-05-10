@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shortlist Report — {{ report.job_title }}</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --panel: #161a21;
+    --border: #232831;
+    --text: #e6e8eb;
+    --muted: #8a93a4;
+    --accent: #6ea8fe;
+    --hire: #1f9d55;
+    --maybe: #b59300;
+    --no: #c53030;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); margin: 0; padding: 32px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .stat .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .stat .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+  .req-block { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin-bottom: 28px; }
+  .req-block h2 { margin: 0 0 10px; font-size: 16px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+  .pill { background: #232831; color: var(--text); border: 1px solid var(--border); padding: 3px 10px; border-radius: 999px; font-size: 12px; }
+  .candidate { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  .candidate-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .candidate-name { font-size: 18px; font-weight: 600; }
+  .rank { color: var(--muted); font-size: 13px; margin-right: 8px; }
+  .total-score { font-size: 22px; font-weight: 700; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-left: 8px; }
+  .badge.hire { background: rgba(31,157,85,.15); color: #5fd49a; border: 1px solid rgba(31,157,85,.4); }
+  .badge.maybe { background: rgba(181,147,0,.15); color: #e0c44b; border: 1px solid rgba(181,147,0,.4); }
+  .badge.no-hire { background: rgba(197,48,48,.15); color: #f08585; border: 1px solid rgba(197,48,48,.4); }
+  .summary-text { color: var(--muted); font-size: 14px; margin: 8px 0 12px; line-height: 1.5; }
+  table.dims { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.dims th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  table.dims td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.dims tr:last-child td { border-bottom: none; }
+  .dim-name { white-space: nowrap; }
+  .override { background: rgba(110,168,254,.08); border: 1px dashed rgba(110,168,254,.4); color: var(--accent); padding: 8px 12px; border-radius: 6px; margin-top: 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>{{ report.job_title }}</h1>
+  <div class="meta">Generated {{ generated_at }} · Model: {{ report.model_used }} · Framework: {{ report.agent_framework }}</div>
+
+  <div class="summary">
+    <div class="stat"><div class="label">Evaluated</div><div class="value">{{ report.total_candidates_evaluated }}</div></div>
+    <div class="stat"><div class="label">Shortlisted</div><div class="value">{{ report.shortlisted_count }}</div></div>
+    <div class="stat"><div class="label">Top Score</div><div class="value">
+      {% if report.ranked_candidates %}{{ '%.2f' % report.ranked_candidates[0].total_weighted_score }}{% else %}—{% endif %}
+    </div></div>
+    <div class="stat"><div class="label">Domain</div><div class="value" style="font-size:16px">{{ report.job_requirements.domain or '—' }}</div></div>
+  </div>
+
+  <div class="req-block">
+    <h2>Required skills</h2>
+    <div class="pill-row">
+      {% for s in report.job_requirements.required_skills %}<span class="pill">{{ s }}</span>{% endfor %}
+    </div>
+    <h2>Preferred skills</h2>
+    <div class="pill-row">
+      {% for s in report.job_requirements.preferred_skills %}<span class="pill">{{ s }}</span>{% endfor %}
+    </div>
+    <h2>Experience</h2>
+    <div class="meta">Min {{ report.job_requirements.min_experience_years }} yrs · Preferred {{ report.job_requirements.preferred_experience_years }} yrs · Seniority: {{ report.job_requirements.seniority_level or '—' }}</div>
+  </div>
+
+  {% for c in report.ranked_candidates %}
+    <div class="candidate">
+      <div class="candidate-head">
+        <div>
+          <span class="rank">#{{ loop.index }}</span>
+          <span class="candidate-name">{{ c.full_name }}</span>
+          <span class="badge {{ c.recommendation | rec_class }}">{{ c.recommendation }}</span>
+        </div>
+        <div class="total-score">{{ '%.2f' % c.total_weighted_score }} / 10</div>
+      </div>
+      <div class="summary-text">{{ c.overall_summary }}</div>
+      <table class="dims">
+        <thead><tr><th>Dimension</th><th>Score</th><th>Weight</th><th>Weighted</th><th>Justification</th></tr></thead>
+        <tbody>
+          {% for d in [c.skills_match, c.experience_relevance, c.education_certs, c.project_portfolio, c.communication_quality] %}
+            <tr>
+              <td class="dim-name">{{ d.dimension.replace('_', ' ').title() }}</td>
+              <td>{{ '%.1f' % d.score }}</td>
+              <td>{{ '%.2f' % d.weight }}</td>
+              <td>{{ '%.2f' % d.weighted_score }}</td>
+              <td>{{ d.justification }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if c.hr_override %}
+        <div class="override">
+          <strong>HR override:</strong> {{ c.hr_override }}
+          {% if c.hr_override_score is not none %} · Adjusted score: <strong>{{ '%.2f' % c.hr_override_score }}</strong>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Resume Shortlisting Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <span class="brand-name">HR Shortlisting Agent</span>
+    </div>
+    <div class="topbar-right">
+      <span id="trace-pill" class="pill pill-muted hidden">tracing</span>
+      <span id="health-pill" class="pill pill-muted">checking…</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="input-panel">
+      <h1>Build a shortlist</h1>
+      <p class="muted">Upload a job description and a batch of resumes. The agent parses, scores, and ranks candidates against your rubric.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Job description</h2>
+          <label class="field-label">Paste JD</label>
+          <textarea id="jd-text" rows="10" placeholder="Paste the JD here, or upload a file below…"></textarea>
+          <label class="field-label">…or upload a file (PDF/DOCX/TXT)</label>
+          <input type="file" id="jd-file" accept=".pdf,.docx,.doc,.txt,.md" />
+        </div>
+
+        <div class="card">
+          <h2>Resumes</h2>
+          <label class="field-label">Upload resumes (PDF/DOCX, multiple)</label>
+          <input type="file" id="resume-files" accept=".pdf,.docx,.doc,.txt,.md" multiple />
+          <ul id="resume-list" class="file-list"></ul>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="run-btn" class="btn btn-primary">Run shortlisting</button>
+        <span id="status-text" class="muted"></span>
+      </div>
+
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+    </section>
+
+    <section class="panel hidden" id="results-panel">
+      <div class="results-header">
+        <div>
+          <h2 id="result-title">Results</h2>
+          <div class="muted" id="result-meta"></div>
+        </div>
+        <div class="results-actions">
+          <a id="download-html" class="btn btn-ghost" target="_blank" rel="noopener">View HTML</a>
+          <a id="download-json" class="btn btn-ghost" target="_blank" rel="noopener">Download JSON</a>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+      <div id="errors-block" class="errors hidden"></div>
+      <div id="candidates"></div>
+    </section>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3>HR override</h3>
+      <p class="muted" id="modal-candidate-name"></p>
+      <label class="field-label">Reason (required)</label>
+      <textarea id="override-reason" rows="4" placeholder="Why are you overriding the AI's score?"></textarea>
+      <label class="field-label">Adjusted score (optional, 0–10)</label>
+      <input type="number" id="override-score" min="0" max="10" step="0.1" placeholder="leave blank to keep original" />
+      <label class="field-label">Your name (optional)</label>
+      <input type="text" id="override-user" placeholder="e.g. priya@hr" />
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="modal-save" class="btn btn-primary">Save override</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

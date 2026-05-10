@@ -1,0 +1,29 @@
+Senior Machine Learning Engineer
+
+About the role
+We are hiring a Senior ML Engineer to lead the development of production-grade
+recommendation and ranking systems for our e-commerce platform serving 20M+ users.
+
+Required
+- 5+ years of professional ML / data science experience
+- Strong Python (PyTorch or TensorFlow), SQL
+- Hands-on experience deploying ML models to production at scale
+- Solid grasp of recommender systems, ranking, or NLP
+- Bachelor's or higher in CS, EE, Stats, or related quantitative field
+
+Preferred
+- Master's or PhD in ML / CS
+- Experience with vector databases (FAISS, Pinecone, Weaviate)
+- Familiarity with LLMs and embedding-based retrieval
+- AWS / GCP certification
+- Experience with Airflow, Spark, Kubernetes
+
+Responsibilities
+- Own end-to-end ML model lifecycle: data → training → deployment → monitoring
+- Mentor 2-3 junior engineers and review code
+- Partner with product and engineering on ranking quality and A/B tests
+- Drive ML platform improvements (feature store, model registry, CI/CD)
+- Champion best practices around offline/online evaluation
+
+Domain: e-commerce
+Seniority: senior

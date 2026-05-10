@@ -1,0 +1,21 @@
+Rohan Sharma
+rohan.sharma@example.com  |  +91 88990 11223
+
+Summary
+Software engineer with 2 years of experience in backend development.
+Interested in machine learning.
+
+Experience
+Backend Engineer — Zomato  (2022 - Present)
+- Java + Spring Boot microservices for order management.
+- Integrated payment gateways and built REST APIs.
+
+Education
+B.Tech IT, VIT Vellore, 2022
+
+Skills
+Java, Spring Boot, MySQL, Kafka, Docker, Git. Some Python.
+
+Projects
+- Order routing microservice handling 5K req/s
+- Took the Andrew Ng Coursera ML course

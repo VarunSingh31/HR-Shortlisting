@@ -1,0 +1,27 @@
+Sneha Kapoor
+sneha.kapoor@example.com  |  +91 90001 22334
+
+Summary
+Data Scientist with 4 years of experience, primarily in financial risk modeling.
+Looking to transition into recommendation / e-commerce ML.
+
+Experience
+Data Scientist — HDFC Bank  (2021 - Present)
+- Built credit risk scoring models (XGBoost, LightGBM); deployed via internal
+  scoring service.
+- Customer churn prediction; +8% retention via targeted campaigns.
+
+Data Analyst — Genpact  (2019 - 2021)
+- SQL-heavy analytics for retail clients; built dashboards in Tableau.
+
+Education
+B.Sc. Mathematics, Delhi University, 2019
+
+Skills
+Python, scikit-learn, XGBoost, LightGBM, SQL, Tableau, AWS basics.
+Familiar with PyTorch (self-study).
+
+Projects
+- Credit risk model with SHAP explainability
+- Customer segmentation via k-means + RFM
+- Side project: Movie recommender on MovieLens 25M (collaborative filtering)

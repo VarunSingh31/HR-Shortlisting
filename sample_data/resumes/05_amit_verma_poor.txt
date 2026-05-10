@@ -1,0 +1,21 @@
+Amit Verma
+amit.verma@example.com  |  +91 77665 54433
+
+I am a passionate developer looking for opportunities. I am a fast learner and
+a team player with good communication skills.
+
+Experience
+Intern — Local startup  (2024, 3 months)
+- Worked on website using HTML, CSS.
+
+Junior support — call center  (2023)
+- Customer support over phone.
+
+Education
+B.Com, regional college, 2023
+
+Skills
+HTML, CSS, MS Excel, MS Word.
+
+Projects
+- College project: a static portfolio website

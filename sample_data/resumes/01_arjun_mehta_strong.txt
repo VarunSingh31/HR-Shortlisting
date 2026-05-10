@@ -1,0 +1,35 @@
+Arjun Mehta
+arjun.mehta@example.com  |  +91 98765 43210  |  Bengaluru, India
+
+Summary
+Senior Machine Learning Engineer with 7 years of experience building large-scale
+recommender and ranking systems for e-commerce. Led the personalization platform
+at a top Indian marketplace serving 30M monthly users.
+
+Experience
+Senior ML Engineer — Flipkart  (2021 - Present)
+- Owned the homepage ranking model end-to-end. Reduced offline NDCG@10 by +9%
+  and lifted online CTR by 6.2% via two-tower retrieval + LightGBM reranker.
+- Migrated batch features to a Feast-based feature store; cut training-serving
+  skew incidents by 70%.
+- Mentored 3 junior engineers; led ML code-review guild.
+
+ML Engineer — Myntra  (2018 - 2021)
+- Built embedding-based search retrieval using FAISS; +14% recall@50.
+- Co-developed A/B testing framework now used by 40+ teams.
+
+Education
+M.S. Computer Science, IIT Bombay, 2018
+B.Tech CS, NIT Trichy, 2016
+
+Skills
+Python, PyTorch, TensorFlow, SQL, Spark, Airflow, FAISS, Pinecone, Kubernetes,
+AWS (Sagemaker, EKS), Kubeflow, MLflow, A/B testing, recommender systems,
+ranking, embeddings, transformers.
+
+Certifications
+AWS Certified Machine Learning – Specialty (2022)
+
+Projects
+- Production two-tower retrieval model with FAISS index serving 1B daily reqs
+- LLM-augmented query expansion for tail-search; +11% conversion
